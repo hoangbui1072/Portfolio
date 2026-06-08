@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hoàng — Business Analyst | Core Banking & Digital Transformation</title>
+<meta name="description" content="Portfolio của một Business Analyst chuyên về core banking, digital transformation và phân tích nghiệp vụ ngân hàng tại Việt Nam." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --ivory:        #F4F0E6;
+    --ivory-deep:   #ECE6D6;
+    --ink:          #1A1814;
+    --ink-soft:     #3A352D;
+    --ink-mute:     #6B6358;
+    --line:         #D8D1BE;
+    --accent:       #B8431F;   /* terracotta */
+    --accent-deep:  #8C3216;
+    --accent-soft:  #E9C9B7;
+
+    --serif:  'Fraunces', 'Times New Roman', serif;
+    --sans:   'Be Vietnam Pro', system-ui, sans-serif;
+    --mono:   'JetBrains Mono', monospace;
+
+    --maxw: 1240px;
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+
+  *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    font-weight: 400;
+    color: var(--ink);
+    background: var(--ivory);
+    line-height: 1.6;
+    font-size: 16px;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* subtle paper grain */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background-image: radial-gradient(rgba(26,24,20,.04) 1px, transparent 1px);
+    background-size: 3px 3px;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: multiply;
+  }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; position: relative; z-index: 2; }
+
+  /* ────────── NAV ────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(244, 240, 230, .78);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s var(--ease);
+  }
+  nav.scrolled { border-bottom-color: var(--line); }
+  nav .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 18px; padding-bottom: 18px;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: -.01em;
+    font-variation-settings: "opsz" 100;
+  }
+  .brand em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+    transition: color .2s var(--ease);
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; bottom: -4px;
+    width: 0; height: 1px; background: var(--accent);
+    transition: width .25s var(--ease);
+  }
+  .nav-links a:hover::after { width: 100%; }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* ────────── HERO ────────── */
+  header.hero {
+    padding: 180px 0 120px;
+    position: relative;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: ""; width: 32px; height: 1px; background: var(--accent);
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(48px, 8vw, 104px);
+    line-height: 1.02;
+    letter-spacing: -.025em;
+    color: var(--ink);
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+    margin-bottom: 32px;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+  }
+  .hero-lead {
+    font-size: 20px;
+    line-height: 1.55;
+    max-width: 640px;
+    color: var(--ink-soft);
+    margin-bottom: 56px;
+    font-weight: 400;
+  }
+  .hero-lead strong { font-weight: 600; color: var(--ink); }
+
+  .hero-cta {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 80px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 28px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .01em;
+    text-decoration: none;
+    border-radius: 0;
+    border: 1px solid transparent;
+    transition: all .25s var(--ease);
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--ink); color: var(--ivory); }
+  .btn-primary:hover { background: var(--accent); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+  .btn-ghost { color: var(--ink); border-color: var(--ink); background: transparent; }
+  .btn-ghost:hover { background: var(--ink); color: var(--ivory); }
+  .btn svg { width: 14px; height: 14px; }
+
+  /* Hero metrics */
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+  }
+  .metric {
+    padding-right: 24px;
+    border-right: 1px solid var(--line);
+  }
+  .metric:last-child { border-right: none; }
+  .metric-num {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 44px;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 8px;
+    font-variation-settings: "opsz" 144;
+  }
+  .metric-num sup { font-size: 18px; color: var(--accent); margin-left: 2px; }
+  .metric-label {
+    font-size: 12px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    line-height: 1.4;
+  }
+  @media (max-width: 720px) {
+    .hero-metrics { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .metric { border-right: none; padding-right: 0; }
+    .metric:nth-child(2) { border-bottom: 1px solid var(--line); padding-bottom: 24px; }
+    .metric:nth-child(1) { border-bottom: 1px solid var(--line); padding-bottom: 24px; }
+    header.hero { padding: 140px 0 80px; }
+  }
+
+  /* decorative aside */
+  .hero-aside {
+    position: absolute;
+    right: 32px;
+    top: 200px;
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: .1em;
+    line-height: 1.8;
+  }
+  .hero-aside span { display: block; }
+  .hero-aside span.dot { color: var(--accent); }
+  @media (max-width: 1100px) { .hero-aside { display: none; } }
+
+  /* ────────── SECTIONS ────────── */
+  section { padding: 120px 0; position: relative; }
+  @media (max-width: 720px) { section { padding: 80px 0; } }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    margin-bottom: 24px;
+  }
+  .section-label::before {
+    content: ""; width: 24px; height: 1px; background: var(--accent);
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    margin-bottom: 24px;
+    max-width: 900px;
+  }
+  .section-title em { font-style: italic; color: var(--accent); font-weight: 300; }
+  .section-intro {
+    font-size: 19px;
+    color: var(--ink-soft);
+    max-width: 720px;
+    margin-bottom: 80px;
+    line-height: 1.6;
+  }
+
+  /* ────────── ABOUT ────────── */
+  #about { background: var(--ivory-deep); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: start;
+  }
+  @media (max-width: 880px) { .about-grid { grid-template-columns: 1fr; gap: 48px; } }
+
+  .about-portrait {
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--accent-soft) 0%, var(--accent) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-portrait::after {
+    content: "H";
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 280px;
+    color: rgba(255,255,255,.4);
+    font-variation-settings: "opsz" 144;
+  }
+  .about-portrait::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.2), transparent 60%);
+  }
+
+  .about-body p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+  .about-body p:first-child::first-letter {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-style: italic;
+    float: left;
+    font-size: 76px;
+    line-height: .85;
+    margin-right: 12px;
+    margin-top: 6px;
+    color: var(--accent);
+  }
+  .about-sig {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+  }
+
+  /* ────────── EXPERTISE ────────── */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  @media (max-width: 880px) { .expertise-grid { grid-template-columns: 1fr; } }
+
+  .exp-col {
+    padding: 48px 32px;
+    border-right: 1px solid var(--line);
+    position: relative;
+  }
+  .exp-col:last-child { border-right: none; }
+  @media (max-width: 880px) {
+    .exp-col { border-right: none; border-bottom: 1px solid var(--line); }
+    .exp-col:last-child { border-bottom: none; }
+  }
+
+  .exp-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-variation-settings: "opsz" 9;
+  }
+  .exp-heading {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 26px;
+    margin-bottom: 24px;
+    letter-spacing: -.01em;
+  }
+  .exp-list { list-style: none; }
+  .exp-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .exp-list li:last-child { border-bottom: none; }
+  .exp-list .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    flex-shrink: 0;
+  }
+
+  /* ────────── CASE STUDIES ────────── */
+  #work { background: var(--ivory-deep); }
+
+  .case {
+    display: grid;
+    grid-template-columns: 80px 1fr 1.4fr;
+    gap: 48px;
+    padding: 48px 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+    transition: padding .3s var(--ease);
+    cursor: pointer;
+  }
+  .case:hover { padding-left: 16px; padding-right: 16px; }
+  .case:hover .case-arrow { transform: translateX(8px) rotate(-45deg); color: var(--accent); }
+  .case:last-of-type { border-bottom: 1px solid var(--line); }
+
+  @media (max-width: 880px) {
+    .case { grid-template-columns: 1fr; gap: 20px; padding: 36px 0; }
+  }
+
+  .case-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 28px;
+    color: var(--accent);
+  }
+  .case-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    line-height: 1.6;
+  }
+  .case-meta div + div { margin-top: 6px; }
+  .case-body { position: relative; }
+  .case-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.15;
+    letter-spacing: -.01em;
+    margin-bottom: 16px;
+    padding-right: 60px;
+  }
+  .case-desc {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+  .case-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .case-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    color: var(--ink-mute);
+    letter-spacing: .04em;
+  }
+  .case-arrow {
+    position: absolute;
+    top: 8px; right: 0;
+    width: 24px; height: 24px;
+    color: var(--ink-mute);
+    transition: all .3s var(--ease);
+  }
+
+  /* ────────── EXPERIENCE TIMELINE ────────── */
+  .timeline {
+    position: relative;
+    padding-left: 0;
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 48px;
+    padding: 36px 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .timeline-item:last-child { border-bottom: 1px solid var(--line); }
+  @media (max-width: 720px) {
+    .timeline-item { grid-template-columns: 1fr; gap: 12px; }
+  }
+  .timeline-period {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: .08em;
+    padding-top: 4px;
+  }
+  .timeline-company {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 22px;
+    margin-bottom: 4px;
+    letter-spacing: -.01em;
+  }
+  .timeline-role {
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .timeline-desc {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    max-width: 640px;
+  }
+
+  /* ────────── EDUCATION & CERTS ────────── */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+  @media (max-width: 720px) { .edu-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .edu-block h3 {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 24px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--ink);
+    font-variation-settings: "opsz" 9;
+  }
+  .edu-item {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .edu-item:last-child { border-bottom: none; }
+  .edu-title { font-weight: 600; font-size: 16px; margin-bottom: 4px; }
+  .edu-sub { font-size: 13px; color: var(--ink-mute); margin-bottom: 4px; font-family: var(--mono); letter-spacing: .04em; }
+  .edu-note { font-size: 14px; color: var(--ink-soft); margin-top: 6px; }
+
+  /* ────────── CONTACT ────────── */
+  #contact {
+    background: var(--ink);
+    color: var(--ivory);
+    padding: 140px 0 64px;
+  }
+  #contact .section-label { color: var(--accent-soft); }
+  #contact .section-label::before { background: var(--accent-soft); }
+  #contact .section-title { color: var(--ivory); max-width: 1000px; }
+  #contact .section-title em { color: var(--accent-soft); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    margin-top: 64px;
+    margin-bottom: 96px;
+  }
+  @media (max-width: 720px) { .contact-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .contact-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ivory);
+    opacity: .5;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    margin-bottom: 8px;
+  }
+  .contact-value {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 28px;
+    color: var(--ivory);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(244, 240, 230, .25);
+    padding-bottom: 4px;
+    transition: all .25s var(--ease);
+    display: inline-block;
+  }
+  .contact-value:hover { color: var(--accent-soft); border-bottom-color: var(--accent-soft); }
+
+  footer {
+    padding-top: 48px;
+    border-top: 1px solid rgba(244, 240, 230, .15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ivory);
+    opacity: .5;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+  }
+  @media (max-width: 720px) { footer { flex-direction: column; gap: 16px; text-align: center; } }
+
+  /* ────────── ANIMATIONS ────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .8s var(--ease), transform .8s var(--ease);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* stagger inside hero on load */
+  .hero-eyebrow, .hero-title, .hero-lead, .hero-cta, .hero-metrics {
+    opacity: 0; animation: fadeUp .9s var(--ease) forwards;
+  }
+  .hero-eyebrow { animation-delay: .1s; }
+  .hero-title   { animation-delay: .25s; }
+  .hero-lead    { animation-delay: .45s; }
+  .hero-cta     { animation-delay: .6s; }
+  .hero-metrics { animation-delay: .75s; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ════════════════ NAV ════════════════ -->
+<nav id="nav">
+  <div class="wrap">
+    <div class="brand">Hoàng<em>.</em></div>
+    <ul class="nav-links">
+      <li><a href="#about">Giới thiệu</a></li>
+      <li><a href="#expertise">Năng lực</a></li>
+      <li><a href="#work">Dự án</a></li>
+      <li><a href="#experience">Kinh nghiệm</a></li>
+      <li><a href="#contact">Liên hệ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ════════════════ HERO ════════════════ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow">Business Analyst · Hà Nội, Việt Nam</div>
+
+    <h1 class="hero-title">
+      Phân tích nghiệp vụ<br />
+      cho <em>core banking</em> &<br />
+      digital transformation.
+    </h1>
+
+    <p class="hero-lead">
+      Tôi là <strong>Hoàng</strong> — Business Analyst với hơn 3 năm kinh nghiệm trong ngành ngân hàng số tại Việt Nam, hiện đang tham gia chương trình chuyển đổi core banking tại <strong>Techcombank</strong>. Tôi giúp các bank rút ngắn khoảng cách giữa nghiệp vụ và hệ thống — bằng tài liệu rõ ràng, test case có cấu trúc, và tư duy sản phẩm.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#work" class="btn btn-primary">
+        Xem dự án
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+      <a href="#contact" class="btn btn-ghost">Liên hệ với tôi</a>
+    </div>
+
+    <div class="hero-metrics">
+      <div class="metric">
+        <div class="metric-num">3<sup>+</sup></div>
+        <div class="metric-label">Năm kinh nghiệm<br/>Banking BA</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">4</div>
+        <div class="metric-label">Ngân hàng<br/>đã triển khai</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">6</div>
+        <div class="metric-label">Sản phẩm tiền gửi<br/>đã phân tích</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">300<sup>+</sup></div>
+        <div class="metric-label">Test case<br/>đã thiết kế</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-aside">
+    <span>· status</span>
+    <span class="dot">● open to opportunities</span>
+    <span>· based in Hà Nội</span>
+    <span>· 2025 — present</span>
+  </div>
+</header>
+
+<!-- ════════════════ ABOUT ════════════════ -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-label">01 — Giới thiệu</div>
+    <h2 class="section-title">Một BA xuất phát từ <em>chi tiết nghiệp vụ</em>, nhưng tư duy ở tầng sản phẩm.</h2>
+
+    <div class="about-grid">
+      <div class="about-portrait reveal"></div>
+      <div class="about-body reveal">
+        <p>
+          Tôi bắt đầu sự nghiệp BA trong ngành ngân hàng tại Việt Nam và đã làm việc qua bốn tổ chức — ABBANK, MSB, Blue Technology, và hiện tại là Techcombank — phục vụ các chương trình transformation lớn trong mảng core banking, tiền gửi, và quản trị khách hàng.
+        </p>
+        <p>
+          Điểm mạnh của tôi là kết hợp giữa hiểu biết sâu về T24, AML, CRM, CMDM với khả năng tổ chức tài liệu chặt chẽ — từ user story, BRD, FRD đến hàng trăm test case có cấu trúc. Tôi tin một BA giỏi không chỉ "viết ra yêu cầu" mà còn đảm bảo yêu cầu đó được implement đúng, test đủ, và truy vết được khi có sự cố.
+        </p>
+        <p>
+          Hiện tôi đang theo học Thạc sĩ tại Đại học Kinh tế Quốc dân, song song tìm kiếm cơ hội BA tại các ngân hàng có chiến lược digital banking rõ ràng — nơi tôi có thể đóng góp dài hạn cho một sản phẩm thay vì nhảy giữa các dự án ngắn hạn.
+        </p>
+        <div class="about-sig">
+          <span>Hà Nội · Long Biên</span>
+          <span>2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ EXPERTISE ════════════════ -->
+<section id="expertise">
+  <div class="wrap">
+    <div class="section-label">02 — Năng lực</div>
+    <h2 class="section-title">Ba lớp kỹ năng <em>cùng nhau làm việc</em>.</h2>
+    <p class="section-intro">
+      Một BA banking giỏi cần ba điều: hiểu domain đến từng nghiệp vụ con, sử dụng thành thạo các công cụ chuyên ngành, và áp dụng phương pháp luận một cách kỷ luật.
+    </p>
+
+    <div class="expertise-grid">
+      <div class="exp-col">
+        <div class="exp-num">i.</div>
+        <h3 class="exp-heading">Banking Domain</h3>
+        <ul class="exp-list">
+          <li>Core banking — T24 <span class="tag">expert</span></li>
+          <li>Term Deposit products <span class="tag">expert</span></li>
+          <li>Customer Master Data (CMDM) <span class="tag">advanced</span></li>
+          <li>CRM, AML / AMLEAD <span class="tag">advanced</span></li>
+          <li>Mobile banking (ROC / TCB Mobile) <span class="tag">advanced</span></li>
+          <li>KYC, eKYC, account opening <span class="tag">advanced</span></li>
+          <li>Payment & remittance <span class="tag">working</span></li>
+        </ul>
+      </div>
+
+      <div class="exp-col">
+        <div class="exp-num">ii.</div>
+        <h3 class="exp-heading">Công cụ</h3>
+        <ul class="exp-list">
+          <li>SQL — MySQL, joins, windows <span class="tag">advanced</span></li>
+          <li>JIRA, Confluence <span class="tag">expert</span></li>
+          <li>BPMN 2.0 — Bizagi, Lucid <span class="tag">advanced</span></li>
+          <li>Wireframing — Figma, Axure <span class="tag">working</span></li>
+          <li>Excel — pivot, power query <span class="tag">advanced</span></li>
+          <li>Postman — API testing <span class="tag">working</span></li>
+          <li>Draw.io, Miro <span class="tag">advanced</span></li>
+        </ul>
+      </div>
+
+      <div class="exp-col">
+        <div class="exp-num">iii.</div>
+        <h3 class="exp-heading">Phương pháp</h3>
+        <ul class="exp-list">
+          <li>User Story & Acceptance Criteria <span class="tag">expert</span></li>
+          <li>BRD / FRD / URD writing <span class="tag">expert</span></li>
+          <li>Test case design <span class="tag">expert</span></li>
+          <li>Process mapping (AS-IS / TO-BE) <span class="tag">advanced</span></li>
+          <li>Agile / Scrum <span class="tag">advanced</span></li>
+          <li>Stakeholder workshops <span class="tag">advanced</span></li>
+          <li>UAT coordination <span class="tag">advanced</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ CASE STUDIES ════════════════ -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-label">03 — Dự án tiêu biểu</div>
+    <h2 class="section-title">Bốn dự án <em>tôi học được nhiều nhất</em>.</h2>
+    <p class="section-intro">
+      Mỗi case study dưới đây được mô tả theo cấu trúc Situation → Action → Result, kèm context kỹ thuật và bài học rút ra. Click vào từng dự án để xem chi tiết.
+    </p>
+
+    <div class="cases">
+
+      <article class="case reveal">
+        <div class="case-num">01</div>
+        <div class="case-meta">
+          <div>2024 — Present</div>
+          <div>Techcombank</div>
+          <div>Term Deposit</div>
+        </div>
+        <div class="case-body">
+          <h3 class="case-title">Triển khai sản phẩm tiền gửi online: Nhu Y, Flexi Online, Phát Lộc Online</h3>
+          <p class="case-desc">
+            Phân tích nghiệp vụ và thiết kế hơn 300 test case cho 6 sản phẩm tiền gửi (Nhu Y, Flexi Online, Phát Lộc Online, CDBL, CDSB, CDVB) trên hệ thống T24, ROC (TCB Mobile) và CMDM. Xây dựng ma trận tích hợp với AMLEAD và CRM, đảm bảo các luồng nghiệp vụ end-to-end được phủ test đầy đủ trước UAT.
+          </p>
+          <div class="case-tags">
+            <span class="case-tag">T24</span>
+            <span class="case-tag">ROC</span>
+            <span class="case-tag">AMLEAD</span>
+            <span class="case-tag">CMDM</span>
+            <span class="case-tag">Test design</span>
+          </div>
+          <svg class="case-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case-num">02</div>
+        <div class="case-meta">
+          <div>2023 — 2024</div>
+          <div>Blue Technology → TPBank</div>
+          <div>Customer Management</div>
+        </div>
+        <div class="case-body">
+          <h3 class="case-title">Customer Master Data Management — phân tích luồng dữ liệu khách hàng across systems</h3>
+          <p class="case-desc">
+            Tham gia mapping dữ liệu khách hàng giữa CMDM, CRM, và core banking T24. Xác định 20+ business rules cho việc đồng bộ và resolve conflict khi cùng một khách hàng tồn tại trên nhiều hệ thống. Viết FRD cho module deduplication và quy trình golden record.
+          </p>
+          <div class="case-tags">
+            <span class="case-tag">Data mapping</span>
+            <span class="case-tag">CMDM</span>
+            <span class="case-tag">CRM</span>
+            <span class="case-tag">FRD</span>
+            <span class="case-tag">SQL</span>
+          </div>
+          <svg class="case-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case-num">03</div>
+        <div class="case-meta">
+          <div>2022 — 2023</div>
+          <div>MSB</div>
+          <div>AML / Compliance</div>
+        </div>
+        <div class="case-body">
+          <h3 class="case-title">Tích hợp AMLEAD vào luồng mở tài khoản và onboarding khách hàng</h3>
+          <p class="case-desc">
+            Phân tích yêu cầu tích hợp giữa hệ thống AMLEAD và luồng eKYC, định nghĩa rules sàng lọc khách hàng theo danh sách OFAC/UN/blacklist nội bộ. Phối hợp với team Compliance để chuyển business policy thành 35+ rule logic có thể automate.
+          </p>
+          <div class="case-tags">
+            <span class="case-tag">AML</span>
+            <span class="case-tag">eKYC</span>
+            <span class="case-tag">Compliance</span>
+            <span class="case-tag">Rule design</span>
+          </div>
+          <svg class="case-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case-num">04</div>
+        <div class="case-meta">
+          <div>2021 — 2022</div>
+          <div>ABBANK</div>
+          <div>Mobile Banking</div>
+        </div>
+        <div class="case-body">
+          <h3 class="case-title">Phân tích trải nghiệm chuyển khoản trên mobile banking — giảm 38% bước thao tác</h3>
+          <p class="case-desc">
+            Audit luồng chuyển khoản hiện có, mapping pain point qua usability testing, và đề xuất luồng mới giảm từ 8 bước xuống còn 5 bước. Viết user story và acceptance criteria cho dev team, phối hợp UAT với end user nội bộ.
+          </p>
+          <div class="case-tags">
+            <span class="case-tag">UX research</span>
+            <span class="case-tag">User story</span>
+            <span class="case-tag">Mobile banking</span>
+            <span class="case-tag">UAT</span>
+          </div>
+          <svg class="case-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ EXPERIENCE ════════════════ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="section-label">04 — Kinh nghiệm</div>
+    <h2 class="section-title">Bốn năm, <em>bốn ngân hàng</em>, một định hướng.</h2>
+    <p class="section-intro">
+      Tôi nhận thức rằng tần suất chuyển việc của mình cao hơn trung bình — phần lớn do tính chất dự án (BA outsource theo phase). Mục tiêu hiện tại là gắn bó dài hạn với một sản phẩm digital banking.
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-period">2025 — NAY</div>
+        <div>
+          <div class="timeline-company">Techcombank</div>
+          <div class="timeline-role">Business Analyst (qua AMG Solutions)</div>
+          <p class="timeline-desc">
+            Tham gia chương trình chuyển đổi core banking. Tập trung phân tích nghiệp vụ và thiết kế test case cho mảng tiền gửi và customer management trên T24, ROC, AMLEAD, CRM, CMDM.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">2023 — 2025</div>
+        <div>
+          <div class="timeline-company">Blue Technology</div>
+          <div class="timeline-role">Business Analyst — phục vụ Techcombank & TPBank</div>
+          <p class="timeline-desc">
+            BA consultant triển khai các module CMDM, CRM, và customer onboarding cho hai ngân hàng lớn. Chủ trì viết FRD, phối hợp đội phát triển và UAT.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">2022 — 2023</div>
+        <div>
+          <div class="timeline-company">MSB — Maritime Bank</div>
+          <div class="timeline-role">Business Analyst, Digital Banking</div>
+          <p class="timeline-desc">
+            Phân tích yêu cầu cho các tính năng compliance, eKYC và onboarding. Trực tiếp làm việc với team Compliance và Pháp chế để chuyển policy thành rule kỹ thuật.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">2021 — 2022</div>
+        <div>
+          <div class="timeline-company">ABBANK</div>
+          <div class="timeline-role">Junior Business Analyst</div>
+          <p class="timeline-desc">
+            Vai trò khởi đầu sự nghiệp BA. Tham gia các dự án cải tiến trải nghiệm trên mobile banking, học cách viết user story và phối hợp với đội phát triển trong môi trường Agile.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ EDUCATION & CERTS ════════════════ -->
+<section id="education">
+  <div class="wrap">
+    <div class="section-label">05 — Học vấn & Chứng chỉ</div>
+    <h2 class="section-title">Học <em>liên tục</em>, không chỉ để có bằng.</h2>
+
+    <div class="edu-grid">
+      <div class="edu-block">
+        <h3>Học vấn</h3>
+        <div class="edu-item">
+          <div class="edu-title">Thạc sĩ — Đại học Kinh tế Quốc dân (NEU)</div>
+          <div class="edu-sub">2025 — present · Hà Nội</div>
+          <div class="edu-note">Chuyên ngành Quản trị Kinh doanh / Tài chính ngân hàng. Đang chuẩn bị môn Luận tuyển sinh.</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-title">Cử nhân — Chuyên ngành tài chính / công nghệ thông tin</div>
+          <div class="edu-sub">— · Hà Nội</div>
+          <div class="edu-note">Cập nhật ngành học và trường cụ thể.</div>
+        </div>
+      </div>
+
+      <div class="edu-block">
+        <h3>Chứng chỉ & Khoá học</h3>
+        <div class="edu-item">
+          <div class="edu-title">Business Analysis Foundations</div>
+          <div class="edu-sub">IIBA-aligned · self-study</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-title">SQL Advanced — MySQL & Window Functions</div>
+          <div class="edu-sub">2024 · online</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-title">Agile & Scrum Fundamentals</div>
+          <div class="edu-sub">2023 · workshop nội bộ</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-title">BPMN 2.0 — Process Modeling</div>
+          <div class="edu-sub">2022 · self-study</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ CONTACT ════════════════ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-label">06 — Liên hệ</div>
+    <h2 class="section-title">Đang tìm <em>vai trò BA</em><br/>tại một ngân hàng có chiến lược digital rõ ràng.</h2>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-label">Email</div>
+        <a href="mailto:your.email@example.com" class="contact-value">your.email@example.com</a>
+      </div>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <a href="https://linkedin.com/in/yourprofile" class="contact-value">/in/yourprofile</a>
+      </div>
+      <div>
+        <div class="contact-label">Điện thoại</div>
+        <a href="tel:+84xxxxxxxxx" class="contact-value">+84 xxx xxx xxx</a>
+      </div>
+      <div>
+        <div class="contact-label">CV (PDF)</div>
+        <a href="/CV-Hoang-BA.pdf" class="contact-value">Tải về →</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>© 2026 Hoàng — Business Analyst Portfolio</span>
+      <span>Designed in Hà Nội · Built with care</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+  // Sticky nav border on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
